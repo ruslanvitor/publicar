@@ -26,6 +26,22 @@ select {
     font: inherit;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.read-only-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.auth-error {
+    margin: 0;
+    padding: 0 24px;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
 .app {
     min-height: 100vh;
     display: grid;
@@ -85,8 +101,7 @@ select {
     gap: 6px;
 }
 
-.menu-item,
-.logout {
+.menu-item {
     width: 100%;
     min-height: 46px;
     display: flex;
@@ -117,19 +132,53 @@ select {
     font-size: 17px;
 }
 
-.logout {
-    margin-top: auto;
-    border-top: 1px solid #374151;
-    border-radius: 0;
-}
-
-.logout:hover {
-    color: white;
-}
-
 .main {
     min-width: 0;
     padding: 30px 42px 50px;
+}
+
+.public-data-warning,
+.connection-notice {
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.public-data-warning {
+    border: 1px solid #f5d08a;
+    color: #854d0e;
+    background: #fffbeb;
+}
+
+.connection-notice {
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    background: #eff6ff;
+}
+
+.connection-notice.local,
+.connection-notice.error {
+    border-color: #fecaca;
+    color: #991b1b;
+    background: #fef2f2;
+}
+
+.connection-notice.success {
+    border-color: #a7f3d0;
+    color: #065f46;
+    background: #ecfdf5;
+}
+
+.connection-notice:empty {
+    display: none;
+}
+
+.menu-item:disabled,
+.primary-button:disabled,
+.secondary-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 .topbar {
@@ -138,6 +187,12 @@ select {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 24px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .eyebrow {
@@ -487,6 +542,14 @@ dialog::backdrop {
     padding: 24px;
 }
 
+.auth-form-grid {
+    grid-template-columns: 1fr;
+}
+
+.auth-form-grid label {
+    grid-column: 1 / -1;
+}
+
 .form-grid label {
     display: grid;
     gap: 8px;
@@ -553,8 +616,7 @@ dialog::backdrop {
         font-size: 0;
     }
 
-    .menu-item,
-    .logout {
+    .menu-item {
         justify-content: center;
         padding: 0;
     }
@@ -589,8 +651,7 @@ dialog::backdrop {
         padding: 8px;
     }
 
-    .brand,
-    .logout {
+    .brand {
         display: none;
     }
 

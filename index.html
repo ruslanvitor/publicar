@@ -26,27 +26,31 @@
                     <span class="menu-symbol">&#9776;</span>
                     Lista de clientes
                 </button>
-                <button class="menu-item" data-action="add">
+                <button class="menu-item" data-action="add" hidden>
                     <span class="menu-symbol">+</span>
                     Cadastrar cliente
                 </button>
             </nav>
 
-            <button class="logout" id="logoutButton">
-                <span class="menu-symbol">&#8617;</span>
-                Sair
-            </button>
         </aside>
 
         <main class="main">
+            <div class="public-data-warning" role="note">
+                Com a nuvem configurada, qualquer visitante pode ver os cadastros. Somente usuários autorizados com login podem alterá-los.
+            </div>
+            <div id="connectionNotice" class="connection-notice" role="status" aria-live="polite"></div>
+
             <header class="topbar">
                 <div>
                     <p class="eyebrow">PAINEL ADMINISTRATIVO</p>
                     <h1 id="pageTitle">Visão geral</h1>
                 </div>
-                <button class="primary-button" id="addClientButton">
-                    <span>+</span> Novo cliente
-                </button>
+                <div class="topbar-actions">
+                    <button class="secondary-button" id="authButton" type="button" hidden>Entrar para editar</button>
+                    <button class="primary-button" id="addClientButton" hidden>
+                        <span>+</span> Novo cliente
+                    </button>
+                </div>
             </header>
 
             <section id="dashboardView" class="view active">
@@ -156,6 +160,36 @@
         </form>
     </dialog>
 
+    <dialog id="authDialog">
+        <form id="authForm" method="dialog">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">ACESSO AUTORIZADO</p>
+                    <h2>Entrar para editar</h2>
+                </div>
+                <button type="button" class="icon-button" id="closeAuthDialog" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="form-grid auth-form-grid">
+                <label>
+                    Email autorizado
+                    <input id="loginEmail" type="email" autocomplete="username" required>
+                </label>
+                <label>
+                    Senha
+                    <input id="loginPassword" type="password" autocomplete="current-password" required>
+                </label>
+            </div>
+            <p id="authError" class="auth-error" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancelAuthDialog">Cancelar</button>
+                <button type="submit" class="primary-button">Entrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="supabase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
