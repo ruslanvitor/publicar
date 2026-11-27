@@ -65,9 +65,12 @@ select:focus-visible {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 26px 16px;
+    padding: 26px 16px 18px;
     color: #d1d5db;
-    background: var(--navy);
+    background:
+        radial-gradient(ellipse at 0 0, rgba(37, 99, 235, 0.14), transparent 20rem),
+        linear-gradient(180deg, #111827, #0d1524);
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.06);
 }
 
 .brand {
@@ -75,7 +78,7 @@ select:focus-visible {
     align-items: center;
     gap: 12px;
     min-height: 48px;
-    margin-bottom: 36px;
+    margin-bottom: 34px;
     padding: 0 8px;
 }
 
@@ -108,6 +111,14 @@ select:focus-visible {
     font-size: 11px;
 }
 
+.menu-caption {
+    margin: 0 12px 10px;
+    color: #718096;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
 .menu {
     display: grid;
     gap: 7px;
@@ -119,7 +130,6 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 0;
     border: 1px solid transparent;
     border-radius: 10px;
     padding: 0 12px;
@@ -135,16 +145,70 @@ select:focus-visible {
     background: #1d293b;
 }
 
+.menu-item:hover {
+    border-color: rgba(148, 163, 184, 0.08);
+}
+
 .menu-item.active {
     border-color: rgba(96, 165, 250, 0.16);
     box-shadow: inset 3px 0 #60a5fa;
 }
 
 .menu-symbol {
-    width: 22px;
-    flex: 0 0 22px;
-    text-align: center;
-    font-size: 17px;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 18px 7px 0;
+}
+
+.sidebar-footer-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+    border-radius: 9px;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.sidebar-footer-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar-footer strong,
+.sidebar-footer small {
+    display: block;
+}
+
+.sidebar-footer strong {
+    margin: 1px 0 4px;
+    color: #e2e8f0;
+    font-size: 11px;
+}
+
+.sidebar-footer small {
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.45;
 }
 
 .main {
@@ -164,9 +228,27 @@ select:focus-visible {
 }
 
 .public-data-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     border: 1px solid #f2d69a;
     color: #854d0e;
     background: rgba(255, 251, 235, 0.88);
+}
+
+.public-data-warning svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin-top: 1px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.public-data-warning strong {
+    font-weight: 750;
 }
 
 .connection-notice {
@@ -221,6 +303,13 @@ select:focus-visible {
     letter-spacing: 1.4px;
 }
 
+.page-description {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 h1,
 h2,
 p {
@@ -253,15 +342,20 @@ h1 {
     transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
 }
 
+.primary-button svg {
+    width: 17px;
+    height: 17px;
+    margin-right: 7px;
+    vertical-align: -4px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
 .primary-button:hover {
     background: var(--blue-dark);
     box-shadow: 0 7px 16px rgba(37, 99, 235, 0.24);
     transform: translateY(-1px);
-}
-
-.primary-button span {
-    margin-right: 6px;
-    font-size: 20px;
 }
 
 .view {
@@ -304,7 +398,15 @@ h1 {
     flex: 0 0 auto;
     place-items: center;
     border-radius: 50%;
-    font-size: 21px;
+}
+
+.stat-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .stat-icon.blue {
@@ -364,6 +466,22 @@ h1 {
 
 .panel-header p {
     margin-bottom: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.list-heading {
+    padding: 21px 24px 18px;
+}
+
+.list-heading h2 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 16px;
+}
+
+.list-heading p {
+    margin: 0;
     color: var(--muted);
     font-size: 12px;
 }
@@ -469,6 +587,16 @@ h1 {
     border: 0;
     outline: 0;
     background: transparent;
+}
+
+.search-box svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: #94a3b8;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
 }
 
 .filter {
@@ -678,6 +806,14 @@ dialog::backdrop {
         padding-inline: 13px;
     }
 
+    .sidebar-footer {
+        padding-inline: 3px;
+    }
+
+    .sidebar-footer small {
+        font-size: 9px;
+    }
+
     .main {
         padding-inline: 24px;
     }
@@ -722,6 +858,11 @@ dialog::backdrop {
         display: none;
     }
 
+    .menu-caption,
+    .sidebar-footer {
+        display: none;
+    }
+
     .menu {
         width: 100%;
         grid-template-columns: repeat(3, 1fr);
@@ -744,9 +885,8 @@ dialog::backdrop {
 
     .menu-symbol {
         width: auto;
+        height: 18px;
         flex: 0 0 auto;
-        font-size: 17px;
-        line-height: 1;
     }
 
     .menu-label {
@@ -766,6 +906,11 @@ dialog::backdrop {
         margin: 16px 0 20px;
     }
 
+    .page-description {
+        max-width: 240px;
+        font-size: 12px;
+    }
+
     h1 {
         font-size: 24px;
     }
@@ -776,9 +921,11 @@ dialog::backdrop {
         font-size: 0;
     }
 
-    .topbar .primary-button span {
+    .topbar .primary-button svg {
+        width: 18px;
+        height: 18px;
         margin: 0;
-        font-size: 20px;
+        vertical-align: middle;
     }
 
     .toolbar {
@@ -798,6 +945,10 @@ dialog::backdrop {
 
     .panel-header {
         padding: 18px 16px;
+    }
+
+    .list-heading {
+        padding: 18px 16px 14px;
     }
 
     .recent-item,

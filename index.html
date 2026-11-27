@@ -10,33 +10,62 @@
     <div class="app">
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon">C</div>
+                <div class="brand-icon" aria-hidden="true">C</div>
                 <div>
                     <strong>ClientHub</strong>
-                    <span>Painel administrativo</span>
+                    <span>Gestão de clientes</span>
                 </div>
             </div>
 
+            <p class="menu-caption">MENU PRINCIPAL</p>
             <nav class="menu">
                 <button class="menu-item active" data-view="dashboard">
-                    <span class="menu-symbol">&#9638;</span>
+                    <svg class="menu-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                    </svg>
                     <span class="menu-label">Visão geral</span>
                 </button>
                 <button class="menu-item" data-view="list">
-                    <span class="menu-symbol">&#9776;</span>
+                    <svg class="menu-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M8 6h12M8 12h12M8 18h12"></path>
+                        <circle cx="4" cy="6" r=".75" fill="currentColor" stroke="none"></circle>
+                        <circle cx="4" cy="12" r=".75" fill="currentColor" stroke="none"></circle>
+                        <circle cx="4" cy="18" r=".75" fill="currentColor" stroke="none"></circle>
+                    </svg>
                     <span class="menu-label">Lista de clientes</span>
                 </button>
                 <button class="menu-item" data-action="add" hidden>
-                    <span class="menu-symbol">+</span>
+                    <svg class="menu-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
                     <span class="menu-label">Cadastrar cliente</span>
                 </button>
             </nav>
 
+            <div class="sidebar-footer">
+                <span class="sidebar-footer-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span>
+                    <strong>Acesso controlado</strong>
+                    <small>Edição só para usuários autorizados</small>
+                </span>
+            </div>
         </aside>
 
         <main class="main">
             <div class="public-data-warning" role="note">
-                Com a nuvem configurada, qualquer visitante pode ver os cadastros. Somente usuários autorizados com login podem alterá-los.
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 11v5M12 8h.01"></path>
+                </svg>
+                <span><strong>Dados visíveis publicamente.</strong> Somente usuários autorizados com login podem alterá-los.</span>
             </div>
             <div id="connectionNotice" class="connection-notice" role="status" aria-live="polite"></div>
 
@@ -44,11 +73,15 @@
                 <div>
                     <p class="eyebrow">PAINEL ADMINISTRATIVO</p>
                     <h1 id="pageTitle">Visão geral</h1>
+                    <p class="page-description">Gerencie seus contatos e acompanhe os registros em um só lugar.</p>
                 </div>
                 <div class="topbar-actions">
                     <button class="secondary-button" id="authButton" type="button" hidden>Entrar para editar</button>
-                    <button class="primary-button" id="addClientButton" type="button" hidden>
-                        <span>+</span> Novo cliente
+                    <button class="primary-button" id="addClientButton" type="button" aria-label="Novo cliente" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        Novo cliente
                     </button>
                 </div>
             </header>
@@ -56,21 +89,36 @@
             <section id="dashboardView" class="view active">
                 <div class="stats">
                     <article class="stat-card">
-                        <div class="stat-icon blue">&#9787;</div>
+                        <div class="stat-icon blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"></path>
+                                <circle cx="10" cy="7.5" r="3.5"></circle>
+                                <path d="M16 4.5a3.5 3.5 0 0 1 0 6.8M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"></path>
+                            </svg>
+                        </div>
                         <div>
                             <span>Total de clientes</span>
                             <strong id="totalClients">0</strong>
                         </div>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-icon green">&#10003;</div>
+                        <div class="stat-icon green" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m5 12.5 4.5 4.5L19 7"></path>
+                            </svg>
+                        </div>
                         <div>
                             <span>Clientes ativos</span>
                             <strong id="activeClients">0</strong>
                         </div>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-icon purple">&#9993;</div>
+                        <div class="stat-icon purple" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                                <path d="m4.5 7 7.5 6 7.5-6"></path>
+                            </svg>
+                        </div>
                         <div>
                             <span>Com email</span>
                             <strong id="emailClients">0</strong>
@@ -92,9 +140,18 @@
 
             <section id="listView" class="view">
                 <section class="panel">
+                    <div class="list-heading">
+                        <div>
+                            <h2>Todos os clientes</h2>
+                            <p>Pesquise e filtre os registros cadastrados</p>
+                        </div>
+                    </div>
                     <div class="toolbar">
                         <label class="search-box">
-                            <span>&#128269;</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                <path d="m16 16 4.5 4.5"></path>
+                            </svg>
                             <input id="searchInput" type="search" placeholder="Buscar por nome, código ou email">
                         </label>
                         <select id="statusFilter" class="filter">
