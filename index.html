@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Clientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <strong>ClientHub</strong>
+                    <span>Painel administrativo</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-item active" data-view="dashboard">
+                    <span class="menu-symbol">&#9638;</span>
+                    Visão geral
+                </button>
+                <button class="menu-item" data-view="list">
+                    <span class="menu-symbol">&#9776;</span>
+                    Lista de clientes
+                </button>
+                <button class="menu-item" data-action="add">
+                    <span class="menu-symbol">+</span>
+                    Cadastrar cliente
+                </button>
+            </nav>
+
+            <button class="logout" id="logoutButton">
+                <span class="menu-symbol">&#8617;</span>
+                Sair
+            </button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PAINEL ADMINISTRATIVO</p>
+                    <h1 id="pageTitle">Visão geral</h1>
+                </div>
+                <button class="primary-button" id="addClientButton">
+                    <span>+</span> Novo cliente
+                </button>
+            </header>
+
+            <section id="dashboardView" class="view active">
+                <div class="stats">
+                    <article class="stat-card">
+                        <div class="stat-icon blue">&#9787;</div>
+                        <div>
+                            <span>Total de clientes</span>
+                            <strong id="totalClients">0</strong>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon green">&#10003;</div>
+                        <div>
+                            <span>Clientes ativos</span>
+                            <strong id="activeClients">0</strong>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon purple">&#9993;</div>
+                        <div>
+                            <span>Com email</span>
+                            <strong id="emailClients">0</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Clientes recentes</h2>
+                            <p>Últimos clientes cadastrados</p>
+                        </div>
+                        <button class="text-button" data-view="list">Ver todos</button>
+                    </div>
+                    <div id="recentClients" class="recent-list"></div>
+                </section>
+            </section>
+
+            <section id="listView" class="view">
+                <section class="panel">
+                    <div class="toolbar">
+                        <label class="search-box">
+                            <span>&#128269;</span>
+                            <input id="searchInput" type="search" placeholder="Buscar por nome, código ou email">
+                        </label>
+                        <select id="statusFilter" class="filter">
+                            <option value="todos">Todos os status</option>
+                            <option value="Ativo">Ativos</option>
+                            <option value="Inativo">Inativos</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Contato</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="clientDialog">
+        <form id="clientForm" method="dialog">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">DADOS DO CLIENTE</p>
+                    <h2 id="dialogTitle">Cadastrar cliente</h2>
+                </div>
+                <button type="button" class="icon-button" id="closeDialog" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="form-grid">
+                <label>
+                    Nome completo
+                    <input id="nameInput" name="nome" required placeholder="Ex: Maria Silva">
+                </label>
+                <label>
+                    Telefone
+                    <input id="phoneInput" name="telefone" placeholder="Ex: (11) 99999-9999">
+                </label>
+                <label>
+                    Email
+                    <input id="emailInput" name="email" type="email" placeholder="cliente@email.com">
+                </label>
+                <label>
+                    Status
+                    <select id="statusInput" name="status">
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancelDialog">Cancelar</button>
+                <button type="submit" class="primary-button">Salvar cliente</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
